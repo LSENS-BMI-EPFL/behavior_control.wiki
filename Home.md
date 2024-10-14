@@ -17,6 +17,7 @@ Find some useful information in the following pages:
 ### Troubleshooting tips
 - Googling MATLAB errors may help.
 - Any weird code behaviour, or something you can't solve? Ask someone from the lab for help! 🙂
+- Any persisting issues? Maybe write a detailed Issue!
 
 ### Contributing to the code 
 - Beyond documentation, the primary purpose of this Wiki is to help better maintain the code!
