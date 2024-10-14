@@ -1,6 +1,5 @@
 Welcome to the behavior_control wiki! 🐭🖥️⚡️
 
-
 Find some useful information in the following pages:
 
 - General principles of behavior_control
@@ -13,16 +12,18 @@ Find some useful information in the following pages:
 
 - Output files and NWB integration
 
-Troubleshooting tips
+### Troubleshooting tips
+- Googling MATLAB errors may help.
+- Any weird code behaviour, or something you can't solve? Ask someone from the lab for help! 🙂
 
+### Contributing to the code 
+- Beyond documentation, the primary purpose of this Wiki is to help better maintain the code!
+- Any improvements/thoughts/code considerations are more than welcome! 
 
-Contributing to behavior_control
-
-If you want to contribute to this code
-
-Contributing to the Wiki.
+### Contributing to the Wiki.
 - This section could be improved ❓
 - This section requires documentation 📊
+- Anything unclear? Ask someone from the lab! 
 
 
 
