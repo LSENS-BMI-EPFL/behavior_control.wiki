@@ -1,4 +1,4 @@
-# Defining tasks - overview
+# Defining behavioural tasks - Overview
 
 The goal of *behavior_control* is to be generic enough to allow for several types of behavioural tasks to be flexibly created on the go.
 In case a new behavioural task is to be used to train animals, here are key things to consider.
