@@ -6,7 +6,7 @@ Find some useful information in the following pages:
 General principles of behavior_control
 
 How do I calibrate my whisker stimulus?
-How do I use the GUI?
+How does the GUI work?
 How do I create a new task?
 
 Output files
