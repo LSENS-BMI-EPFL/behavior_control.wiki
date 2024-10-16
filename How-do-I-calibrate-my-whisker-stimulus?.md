@@ -2,7 +2,7 @@
 
 # **Stimulus Calibration**
 
-This script sets up a data acquisition session to calibrate stimuli and measure the magnetic flux response using a coil and teslameter. The results, including stimuli and flux data, are saved. 
+The script `calibration_coil.m` sets up a data acquisition session to calibrate stimuli and measure the magnetic flux response using a coil and teslameter. The results, including stimuli and flux data, are saved. 
 **This is done typically before each whisker behavioural session for each mouse.**
 
 
