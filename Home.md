@@ -6,6 +6,8 @@ Find some useful information in the following pages:
 
 - [How do I calibrate my whisker stimulus?](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/How-do-I-calibrate-my-whisker-stimulus%3F)
 
+- [How do I calibrate my auditory stimulus?](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/How-do-I-calibrate-my-auditory-stimulus%3F)
+
 - [How is the GUI created?](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/How-does-the-GUI-work%3F)
 
 - [How do I use the GUI?](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/How-do-I-create-a-new-task%3F)
