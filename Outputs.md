@@ -19,15 +19,16 @@ During and at the end of the behavioural session, the software outputs several f
 etc.
 
 **Trial information**: `results.csv`: trial-based file, appended after each trial during the session. This file contains trial-by-trial parameters, such as:
-`trial_number`: index of trial
-`trial_time`: time of trial, relative to session start, in seconds (MATLAB tic/toc)
-`is_stim`: boolean, if trial is a stimulus trial
-`is_whisker`: boolean, if trial is a whisker stimulus trial
-`wh_stim_duration`: duration of whisker stimulus
-`lick_flag`: boolean, if mouse has licked in response window
-`reaction_time`: lick reaction time, in seconds
-`iti`: inter-trial interval that preceded trial onset, in milliseconds
-`perf`: categorical encoding for performance/trial outcome
+* `trial_number`: index of trial
+* `trial_time`: time of trial, relative to session start, in seconds (MATLAB tic/toc)
+* `is_stim`: boolean, if trial is a stimulus trial
+* `is_whisker`: boolean, if trial is a whisker stimulus trial
+* `wh_stim_duration`: duration of whisker stimulus
+* `lick_flag`: boolean, if mouse has licked in response window
+* `reaction_time`: lick reaction time, in seconds
+* `iti`: inter-trial interval that preceded trial onset, in milliseconds
+* `perf`: categorical encoding for performance/trial outcome
+
 etc.
 
 **Continuous behavioural events and epochs**: `log_continuous.bin`: binary file containing 5000Hz sampled analog data acquired during the entire session. The number of channels should be that of the `Log_S` session object. 
