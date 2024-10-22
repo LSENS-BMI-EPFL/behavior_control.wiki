@@ -1,3 +1,4 @@
+This page describes how the actual GUI object, as defined by `DetectionGUI.m` works in its main ideas.
 The main types of functions in the `DetectionGUI.m` code can be broken down as follows.
 
 # Behaviour GUI
