@@ -22,5 +22,9 @@ For this, the best is to discuss in person any changes. 😄
 5. Make a **pull request** and quickly describe what's the new / why the changes were made
 6. **Ideally**, other lab members would give a bit of their time to pull the separate branch first in order to test the code again
 7. Ask lab members to review the pull request before merging
+8. Delete your past branches of successful merges ✅
+
+
+Any improvement on the code is welcome!
 
 
