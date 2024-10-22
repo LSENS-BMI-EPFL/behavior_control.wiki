@@ -1,5 +1,7 @@
 **Welcome to the _behavior_control_ wiki!** 🐭🖥️⚡️
 
+This Wiki is a work in progress. Feel free to contribute.
+
 Find some useful information in the following pages:
 
 - [General principles of *behavior_control*](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/General-principles)
