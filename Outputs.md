@@ -73,7 +73,7 @@ The goal of this file is to keep a record of the state of the GUI and which para
 - `reward_proba`: probability of that a normally rewarded whisker trial will give a reward
 - `aud_reward`:  boolean if auditory trials are rewarded throughout the session
 - `wh_reward`:  boolean if whisker trials are rewarded throughout the session
-- `lick_threshold`:  lick detection threshold (in arbitrary units) - used by *NWB_converter*'s processing of continuous data for lick detection
+- `lick_threshold`:  lick detection threshold (in arbitrary units) - used by **NWB_converter**'s processing of continuous data for lick detection
 - `camera_freq`:  camera frame rate (in Hz)
 - `camera_start_delay`:  delay that was added before the camera starts recording (in ms)
 - `camera_exposure_time`:  camera exposure time (in ms)
@@ -85,24 +85,67 @@ The goal of this file is to keep a record of the state of the GUI and which para
 - `ReportPause`:  indicator if the session was paused and reported (no use)
 
 
-etc.
+### Trial inforation
 
-**Trial information**: `results.csv`: trial-based file, appended after each trial during the session. This file contains trial-by-trial parameters, such as:
-* `trial_number`: index of trial
-* `trial_time`: time of trial, relative to session start, in seconds (MATLAB tic/toc)
-* `is_stim`: boolean, if trial is a stimulus trial
-* `is_whisker`: boolean, if trial is a whisker stimulus trial
-* `wh_stim_duration`: duration of whisker stimulus
-* `lick_flag`: boolean, if mouse has licked in response window
-* `reaction_time`: lick reaction time, in seconds
-* `iti`: inter-trial interval that preceded trial onset, in milliseconds
-* `perf`: categorical encoding for performance/trial outcome
+The`results.csv` is a file that contains trial-by-trial parameters. This file is directly used by **NWB_converter** to make the `trial_table` where.
 
-etc.
+- `trial_number`: number of the current trial - **MATLAB indexing starts at 1**
+- `perf`: performance measure or outcome of the trial
+- * **0**: whisker miss
+- * **1**: auditory miss
+- * **2**: whisker hit
+- * **3**: auditory hit
+- * **4**: correct rejection
+- * **5**: false alarm
+- * **6**: early licks/association trials without distinction (use `association_flag` to isolate association trials)
+- `trial_time`: time duration of the trial (in ms)
+- `association_flag`: boolean if associative trial (free reward after stimulus)
+- `quiet_window`: duration of the quiet window before the onset of this trial (in ms) - if non-zero, quiet window licks delay onset of current trial
+- `iti`: inter-trial interval (in ms) between the previous trial and this trial
+- `response_window`: time window in which a response is expected (in ms)
+- `artifact_window`: window where piezo sensing is ignored because of coil-induced artifact (in ms)
+- `baseline_window`: baseline window before trial onset (in ms) - if non-zero, baseline licks are early licks, aborting the trial
+- `trial_duration`: total duration of the trial (in ms)
+- `is_stim`: indicates whether stimulation (any type) is present in the trial
+- `is_whisker`: indicates if whisker stimulation is used in the trial
+- `is_auditory`: indicates if auditory stimulation is used in the trial
+- `lick_flag`: indicates if the subject licked during the trial response window
+- `reaction_time`: time taken by the subject to react (in ms)
+- `wh_stim_duration`: duration of whisker stimulation (in ms)
+- `wh_stim_amp`: amplitude of whisker stimulation
+- `wh_scaling_factor`: scaling factor for whisker stimulation intensity
+- `wh_reward`: indicates if the whisker stimulus can be rewarded
+- `is_reward`: for probabilistic whisker trials, indicates if a reward is available or not
+- `aud_stim_duration`: duration of the auditory stimulus (in ms)
+- `aud_stim_amp`: amplitude of the auditory stimulus
+- `aud_stim_freq`: frequency of the auditory stimulus (in Hz)
+- `aud_reward`: indicates if the auditory stimulus can be rewarded 
+- `early_lick`: indicates if the subject licked early (during baseline window)
+- `is_light`: indicates if light stimulation was used in the trial
+- `light_amp`: amplitude of light stimulation
+- `light_duration`: duration of light stimulation (in ms)
+- `light_freq`: frequency of light stimulation (in Hz)
+- `light_prestim`: pre-stimulus delay for light (in ms)
+- `context_block`: size of the context block associated with the trial
 
-**Continuous behavioural events and epochs**: `log_continuous.bin`: binary file containing 5000Hz sampled analog data acquired during the entire session. The number of channels should be that of the `Log_S` session object. 
+### Continuous data logging
+The binary file `log_continuous.bin` contains 5000Hz-sampled analog data acquired during the entire session.
+The number of channels should be that of the `Log_S` session object. This number of is important to allow **NWB_converter** to correct parse the binary data and perform continuous processing: piezo lick detection, TTLs up/down detection, etc.
 
-### Integration with NWB files
+**Note**: 
+- Change the content of this file at your own risk, unless your experiments really require it! 😉 
+- For electrophysiology, continuous data is alreayd copied using a separate NI cards so this is left as it.
+
+The channel content is written in the `defining_session.m` file:
+- **ai0**: lick piezo sensor data
+- **ai1**: galvo scanner position for imaging
+- **ai2**: trial start TTL
+- **ai3**: camera 1 strobe out (exposure times)
+- **ai4**: camera 2 strobe out (exposure times)
+- **ai5**: context transition TTL
+
+
+## Integration with NWB files
 
 - These files are then used by [NWB_converter](https://github.com/LSENS-BMI-EPFL/NWB_converter) (the behaviour converter mostly) to generate NWB files. See the related code to know more. 
 - It is possible and desired to have NWB files that only contain behavioural data, before preprocessing of neural/video data is finished. 
