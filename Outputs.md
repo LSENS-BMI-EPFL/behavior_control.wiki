@@ -40,49 +40,49 @@ The goal of this file is to keep a record of the state of the GUI and which para
 - `max_iti`:  maximum inter-trial interval (in ms)
 - `baseline_window`:  baseline window duration (in ms)
 - `trial_duration`:  duration of a single trial (in ms)
-- `light_flag`:  boolean if light task stimulus was used in session 
+- `light_flag`:  boolean if light task stimulus was used in session  
 - `light_duration`:  duration of light stimulation (in ms)
 - `light_prestim_delay`:  pre-stimulus delay for light (in ms)
 - `light_amp`:  amplitude of the light stimulation
 - `light_freq`:  frequency of light stimulation (in Hz)
 - `light_duty`:  duty cycle for light stimulation (percentage)
-- `light_aud_proba`:  *Probability of light stimulus accompanying auditory stimulus
-- `false_alarm_timeout`:  *Timeout duration for false alarms (in ms)
-- `early_lick_timeout`:  *Timeout duration for early licking (in ms)
-- `aud_stim_duration`:  *Duration of auditory stimulus (in ms).*
-- `aud_stim_amp`:  *Amplitude of the auditory stimulus.*
-- `aud_stim_freq`:  *Frequency of the auditory stimulus (in Hz).*
-- `aud_stim_weight`:  *Weight assigned to auditory stimulus.*
-- `wh_stim_duration`:  *Duration of whisker stimulus (in ms).*
-- `wh_scaling_factor`:  *Scaling factor for whisker stimulation intensity.*
-- `wh_stim_amp_1`:  *Amplitude of whisker stimulus 1.*
-- `wh_stim_weight_1`:  *Weight assigned to whisker stimulus 1.*
-- `wh_stim_amp_range`:  *Range of whisker stimulus amplitudes.*
-- `wh_stim_amp_2`:  *Amplitude of whisker stimulus 2.*
-- `wh_stim_weight_2`:  *Weight assigned to whisker stimulus 2.*
-- `wh_stim_amp_3`:  *Amplitude of whisker stimulus 3.*
-- `wh_stim_weight_3`:  *Weight assigned to whisker stimulus 3.*
-- `wh_stim_amp_4`:  *Amplitude of whisker stimulus 4.*
-- `wh_stim_weight_4`:  *Weight assigned to whisker stimulus 4.*
-- `no_stim_weight`:  *Weight assigned to trials with no stimulation.*
-- `context_block_size`:  *Size of context block (in trials).*
-- `reward_valve_duration`:  *Duration the reward valve is open (in ms).*
-- `reward_delay_flag`:  *Indicator if reward is delayed.*
-- `reward_delay_time`:  *Duration of reward delay (in ms).*
-- `partial_reward_flag`:  *Indicator if partial rewards are used.*
-- `reward_proba`:  *Probability of receiving a reward.*
-- `aud_reward`:  *Auditory stimulus reward indicator.*
-- `wh_reward`:  *Whisker stimulus reward indicator.*
-- `lick_threshold`:  *Lick detection threshold (in arbitrary units).*
-- `camera_freq`:  *Camera frame rate (in Hz).*
-- `camera_start_delay`:  *Delay before the camera starts recording (in ms).*
-- `camera_exposure_time`:  *Camera exposure time (in ms).*
-- `last_recent_trials`:  *Number of most recent trials to analyze.*
-- `PauseRequested`:  *Indicator if a pause in the session was requested.*
-- `mouse_weight_before`:  *Mouse weight before the session (in grams).*
-- `mouse_weight_after`:  *Mouse weight after the session (in grams).*
-- `session_time`:  *Time of the session start (in HHMMSS format).*
-- `ReportPause`:  *Indicator if the session was paused and reported.*
+- `light_aud_proba`:  probability of light stimulus accompanying auditory stimulus
+- `false_alarm_timeout`:  timeout duration for false alarms (in ms)
+- `early_lick_timeout`:  timeout duration for early licking (in ms)
+- `aud_stim_duration`:  duration of auditory stimulus (in ms)
+- `aud_stim_amp`:  amplitude of the auditory stimulus - **requires calibration**
+- `aud_stim_freq`:  frequency of the auditory stimulus (in Hz) - sinusoidal wave
+- `aud_stim_weight`:  trial proportion weight assigned to auditory stimulus
+- `wh_stim_duration`:  duration of whisker stimulus (in ms)
+- `wh_scaling_factor`:  scaling factor for whisker stimulation, relating the amplitudes of the second phase relative to the first 
+- `wh_stim_amp_1`:  amplitude of whisker stimulus 1 - **requires calibration**
+- `wh_stim_weight_1`:  trial proportion weight assigned to whisker stimulus 1 - if only one whisker stimulus is used, this is the total whisker weight
+- `wh_stim_amp_range`:  boolean indicates if more than one whisker stimulus is used in the session
+- `wh_stim_amp_2`:  amplitude of whisker stimulus 2
+- `wh_stim_weight_2`:  trial proportion weight assigned to whisker stimulus 2
+- `wh_stim_amp_3`:  amplitude of whisker stimulus 3
+- `wh_stim_weight_3`:  trial proportion weight assigned to whisker stimulus 3
+- `wh_stim_amp_4`:  amplitude of whisker stimulus 4
+- `wh_stim_weight_4`:  trial proportion weight assigned to whisker stimulus 4
+- `no_stim_weight`:  trial proportion weight assigned to trials with no stimulation (catch trials)
+- `context_block_size`:  size of context block (in trials) before transition
+- `reward_valve_duration`:  duration the reward valve is open (in ms) - **requires calibration**
+- `reward_delay_flag`:  boolean if reward delivery is delayed
+- `reward_delay_time`:  duration of reward delay (in ms)
+- `partial_reward_flag`:  boolean if partial i.e. probabilistics rewards are used - this is implemented for whisker trials only
+- `reward_proba`: probability of that a normally rewarded whisker trial will give a reward
+- `aud_reward`:  boolean if auditory trials are rewarded throughout the session
+- `wh_reward`:  boolean if whisker trials are rewarded throughout the session
+- `lick_threshold`:  lick detection threshold (in arbitrary units) - used by *NWB_converter*'s processing of continuous data for lick detection
+- `camera_freq`:  camera frame rate (in Hz)
+- `camera_start_delay`:  delay that was added before the camera starts recording (in ms)
+- `camera_exposure_time`:  camera exposure time (in ms)
+- `last_recent_trials`:  number of most recent trials to analyze - this was just used for online plotting
+- `PauseRequested`:  indicator if a pause in the session was requested (no use)
+- `mouse_weight_before`:  mouse weight just before the session (in grams)
+- `mouse_weight_after`:  mouse weight just after the session (in grams)
+- `session_time`:  time of the session start (in HHMMSS format)
+- `ReportPause`:  indicator if the session was paused and reported (no use)
 
 
 etc.
