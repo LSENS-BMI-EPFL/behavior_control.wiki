@@ -14,7 +14,7 @@ Find some useful information in the following pages:
 
 - [How do I use the GUI?](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/How-do-I-create-a-new-task%3F)
 
-- [Output files and NWB integration](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/Outputs-files)
+- [Output files and NWB integration](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/Output-files)
 
 - [How can I contribute to the code?](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/How-can-I-contribute-to-the-code%3F)
 
