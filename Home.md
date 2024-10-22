@@ -21,11 +21,11 @@ Find some useful information in the following pages:
 ### Troubleshooting tips
 - Googling MATLAB errors may help.
 - Any weird code behaviour, or something you can't solve? Ask someone from the lab for help! 🙂
-- Any persisting issues? Maybe write a detailed Issue!
+- Any persisting issues? Maybe write a detailed [Issue](https://github.com/LSENS-BMI-EPFL/behavior_control/issues)! 
 
 ### Contributing to the code 
 - Beyond documentation, the primary purpose of this Wiki is to help better maintain the code!
-- Any improvements/thoughts/code considerations are more than welcome! 
+- Any improvements/thoughts/code considerations are more than welcome! See [Issues](https://github.com/LSENS-BMI-EPFL/behavior_control/issues).
 
 ### Contributing to the Wiki.
 - This section could be improved ❓
