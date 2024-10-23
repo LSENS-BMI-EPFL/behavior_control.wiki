@@ -12,7 +12,7 @@ Find some useful information in the following pages:
 
 - [How do I calibrate my reward valve/reward volume?](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/How-do-I-calibrate-my-rewards%3F)
 
-- [How do I use the GUI?](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/How-do-I-create-a-new-task%3F)
+- [How do I use the GUI ?](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/How-does-the-GUI-work%3F)
 
 - [Output files and NWB integration](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/Output-files)
 
