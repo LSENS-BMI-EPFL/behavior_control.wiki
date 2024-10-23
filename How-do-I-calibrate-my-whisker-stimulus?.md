@@ -77,6 +77,10 @@ saveas(gcf, figure_file, 'png');
 save(data_file, 'stim', 'flux_data', ...);
 ```
 
+Here's an example figure below.
+
+![](https://github.com/LSENS-BMI-EPFL/behavior_control/blob/abisi-patch-1/docs/ExampleWhiskerCalibration.png)
+
 ---
 
 ## **Key Variables**
@@ -119,3 +123,6 @@ stim_name = 'biphasic_hann_3ms';
 n_trials = 5;
 % Run calibration
 ```
+
+
+**After calibration, copy the calibration file content in the behavioural session output folder, i.e. at the same level as `result.csv`**. 
