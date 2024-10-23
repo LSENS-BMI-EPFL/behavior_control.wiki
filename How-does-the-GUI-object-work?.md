@@ -37,4 +37,4 @@ The general philosophy with the GUI is to **not** overburden it features that ar
 - If you have a very good improvement idea, it's useful to share it first with other lab members! Perhaps the feature already exists somewhere or is implemented in a different way!
 - Any addition to the GUI - and to the code in general - must be reviewed by other members in the lab.
 - To add features to the GUI, one must open the `guide` and select the `DetectionGUI.fig` file to open the Edit mode.
-- Any new buttons added in the Edit mode of the GUI will be immediately added to the `DetectionGUI.m`, even if you end up not keeping the feature. Therefore, go back to the `.m` file and make sure you haven't added any unnecessary files!
+- Any new buttons added in the Edit mode of the GUI will be immediately added to the `DetectionGUI.m`, even if you end up not keeping the feature. Therefore, go back to the `.m` file and make sure you haven't added any unnecessary functions (these often have non-explicit names e.g. checkbox37)!
