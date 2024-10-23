@@ -25,13 +25,13 @@ The function `defining_sessions.m` create session objects for configuring and op
    - **Purpose**: Establishes multiple DAQ sessions tailored for different aspects of the experiment, such as control, logging, triggering, rewarding, and stimulus generation. All outputs, inputs, triggers must be correctly specified as per the setup. **The standard connectic is that  of present in the default GUI script. The general rule is to adapt the setup to this, and not the contrary.**
    - **Main Sessions**:
      - **Main Control Session (`Main_S`)**: Handles primary data inputs and triggers callbacks for controlling the experiment flow.
-     - **Logging Session (`Log_S`)**: Captures and logs multiple input channels (e.g., lick sensors, scanner positions, TTL signals) continuously. This session saves the data in `log_continuous.bin`, the content of which should follow the standard in the lab, if possible with:
-* ai0: lick
-* ai1: galvo scanner position
-* ai2: trial start ttl
-* ai3: camera 1
-* ai4: camera 2
-* ai5: context transition
+     - **Logging Session (`Log_S`)**: Captures and logs multiple input channels (e.g., lick sensors, scanner positions, TTL signals) continuously. This session saves the data in `log_continuous.bin`, the content of which should follow the standard in the lab with:
+       - **ai0**: lick sensor data
+       - **ai1**: galvo scanner position for imaging
+       - **ai2**: trial start TTLs
+       - **ai3**: camera 1 exposure times
+       - **ai4**: camera 2 exposure times
+       - **ai5**: context transition TTLs
 
      - **Trigger Session (`Trigger_S`)**: Manages digital outputs for initiating stimuli, valve opening.
      - **Reward Session (`Reward_S`)**: Controls the delivery of rewards based on experimental triggers and conditions.
