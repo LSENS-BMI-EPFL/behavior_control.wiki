@@ -14,5 +14,7 @@ In short, the code is articulated around 5 main files:
 The following flow chart briefly summarizes how these 5 files interact during the behaviour session and when starting/stopping the session.
 
 
+![](https://github.com/LSENS-BMI-EPFL/behavior_control/blob/abisi-patch-1/docs/BehaviorControlFlow.png)
+
 
 
