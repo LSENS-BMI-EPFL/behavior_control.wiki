@@ -2,6 +2,8 @@
 
 This Wiki is a work in progress. Feel free to contribute.
 
+### General
+
 Find some useful information in the following pages:
 
 - [General principles of *behavior_control*](https://github.com/LSENS-BMI-EPFL/behavior_control/wiki/General-principles)
@@ -27,7 +29,7 @@ Find some useful information in the following pages:
 - Beyond documentation, the primary purpose of this Wiki is to help better maintain the code!
 - Any improvements/thoughts/code considerations are more than welcome! See [Issues](https://github.com/LSENS-BMI-EPFL/behavior_control/issues).
 
-### Contributing to the Wiki.
+### Contributing to the Wiki
 - This section could be improved ❓
 - This section requires documentation 📊
 - Anything unclear? Ask someone from the lab! 
