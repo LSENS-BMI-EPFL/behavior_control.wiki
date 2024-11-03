@@ -2,14 +2,53 @@
 
 This page describes how to setup video filming for behaviour and how to use the system when doing behavioural sessions.
 
-## Hardware and equipment
+## Hardware and equipment 🎥 💡 🖥️ 
 
 We use triggerable infrared [The Imaging Source](https://www.theimagingsource.com/en-us/) USB cameras, in particular the [DMK 37BUX273](https://www.theimagingsource.com/en-us/product/industrial/37u/dmk37bux273/). Other models with comparable specifications could also work.
 These cameras are compact, light, easy to use.
 
-We usually do video data acquisition on a separate PCs with SSD drives (that are **not** the system `C:\` drive) SSD considerations:
-- sufficient SSD storage e.g. 4Tb or higher 
-- SSD write speed higher than the data stream requirements of one/two/more cameras for a specific combination of image type, image size, frame rate, etc. SATA III drives or better work. Several SSDs can also be used in parallel, if needed.
+You also need IR LEDs e.g.:
+- this [collimated LEDs](https://www.thorlabs.com/thorproduct.cfm?partnumber=M625L4-C1).
+- with [slip ring](https://www.thorlabs.com/thorproduct.cfm?partnumber=SM1RC/M)
+- [LED driver + power supply](https://www.thorlabs.com/thorproduct.cfm?partnumber=LEDD1B).
+- [white diffusing glass](https://www.edmundoptics.com/p/5-x-5mm-white-diffusing-glass/3832/) which helps for top view background uniformity
+
+We usually do video data acquisition on a separate PCs:
+- recent computer
+- USB 3.1 ports at the back of the computer
+- one or several SSDs
+
+We acquire on dedicated SSD drives (that are **not** the system `C:\` drive):
+- sufficient SSD storage e.g. 4Tb or higher to hold all of your day's data
+- SATA III or better (NVMe M.2)
+- SSD write speed higher than the data stream requirements for a specific combination of: number of cameras X color format #bits X image size X frame rate, etc. 
+- several SSDs can be used in parallel
+
+**Note**: ⚠️ 
+Sometimes we lose frames, i.e. some frames are not saved in the .avi file even though a trigger was sent and an exposure time was received, suggesting that either a component of the system cannot keep up. **This seems to be PC-dependent: some PCs work, others don't.** The specific reasons for that are still unknown. The detailed PC specifications may matter for this. Lowering the frame rate showed that frame loss can be avoided altogether.
 
 ## Setup
+- Setup 2 cameras on your setup: for side and top views of the mouse face. However, this depends on your specific project. 😄 
+- Install [IC Capture](https://www.theimagingsource.com/en-us/support/download/iccapture-2.5.1525.3931/) on the PC. 
+- Install the drivers for your camera models ([here](https://www.theimagingsource.com/en-us/support/download/iccapture-2.5.1525.3931/) for DMK 37BUX273) under the camera's webpage -> Downloads -> Device Drivers. 
+- Launch IC Capture.
+- File -> New -> Select Device
+- Set up our video acquisition settings:
+   * **Color format**: Y800 (640x480)
+   * **Binning**: 2x (improves SNR luminance)
+   * **Input**: NA
+   * **FPS**: 200.00
+   * **Format**: AVI
+   * **Codec**: Y800 (uncompressed)
+   * **Video file**: choose target SSD directory, `MouseName_<view>` as filename prefix, without index, with time stamp (either option), where `view` is {side, top} or {sideview, topview}   
+   * Exposure: 1/500sec (2ms)
+   * Leave all other brightness/sharpness/etc. parameters untouched -> adjust brightness conditions with collimation/LED drivers directly
+- Repeat for other cameras
+- Save configuration on desktop: File -> Save Configuration
+
+You can then either load the saved .iccf configuration file from Desktop or leave the software open if you are continuously recording videos.
+
+
+   
+
 
