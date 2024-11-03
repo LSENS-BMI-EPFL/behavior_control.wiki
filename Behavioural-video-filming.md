@@ -43,10 +43,44 @@ Sometimes we lose frames, i.e. some frames are not saved in the .avi file even t
    * **Video file**: choose target SSD directory, `MouseName_<view>` as filename prefix, without index, with time stamp (either option), where `view` is {side, top} or {sideview, topview}   
    * Exposure: 1/500sec (2ms)
    * Leave all other brightness/sharpness/etc. parameters untouched -> adjust brightness conditions with collimation/LED drivers directly
-- Repeat for other cameras
+- Repeat for other cameras: File -> New -> Select Device
 - Save configuration on desktop: File -> Save Configuration
 
 You can then either load the saved .iccf configuration file from Desktop or leave the software open if you are continuously recording videos.
+
+
+## Usage
+
+**On the video filming PC:**
+
+- Open configuration file. You should see the 2 camera views. 
+- Right Click -> Live. **Adjust camera views and ligthning before session start.**
+- For each camera: Right Click -> Properties
+   * Turn all Auto features OFF
+   * In Special:
+      - Trigger Enabled, Polarity ON, Exposure Mode on Trigger Width, Strobe Enabled, Mode on Exposure, Polarity ON, Delay 0.
+- For each camera: Record Video File -> Specify name, making sure format, codec, SSD device is OK. Number of frames should be 0. 
+- **Before starting the session**, click Record (🔴). Recorded duration should increased but not the number of frames (as triggers are sent by the behaviour control).
+
+**Note**: If you realize during the session that some lightning conditions are not optimal, you can modify the Gain. This will improve luminosity, however at the expense of increased noise. 
+
+**On the behaviour control PC:**
+- At this stage your behaviour GUI should be already set up.
+- At this stage, you should have already checked that the video FOVs, image quality, brightness etc. are good and that you can film all relevant bodyparts.
+- Click **Camera ON**. Make sure the frame rate and exposure time are the same as on IC Capture. The start delay is just for convenience. Leave default of 3secs.
+- Start session when you're ready. After the start delay, you should see incoming strobe TTLs.
+
+**At the end of the session**:
+- **After stopping the behaviour session**, click Stop (⬛) for both videos on IC Capture.
+- ⚠️ The two files should have the same number of frames. If not, this may be because of loss of saved frames in one/both cameras. Check this using the continuous processing functions of the **NWB_converter**.
+
+At the end of each day, transfer your video files on the server in the appropriate folder.
+
+**Note**: you cannot transfer and acquire files at the same time. This will likely result in frame loss. You should start each recording day with a fresh empty drive, then transfer all your videos once your done.
+
+
+
+
 
 
    
