@@ -81,6 +81,53 @@ At the end of each day, transfer your video files on the server in the appropria
 
 
 
+## Troubleshooting:
+### Fixing a corrupt AVI file
+
+**_Scenario_**: you incorrectly stopped the video acquisition resulting in an AVI video file that you cannot read or open. Various AVI file fixing software tell you that your AVI file is not an AVI file. This means that probably the AVI header of the video is wrong or missing.
+
+#### Requirements
+- Your broken video file: `broken.avi` that you have first made a copy of to avoid further damage! 😉 
+- A working AVI file (same codec/resolution/etc.): `good.avi`
+- FFmpeg installed
+
+#### Step-by-Step
+
+- **Step 1: Extract a clean AVI header**
+  - Run:
+    ```
+    ffmpeg -i good.avi -frames:v 0 -an -f avi header.avi
+    ```
+  - This creates a minimal AVI file containing only the header metadata, no video or audio frames.
+
+- **Step 2: Merge the clean header with the broken video**
+  - On **Windows**:
+    ```
+    copy /b header.avi + broken.avi merged.avi
+    ```
+  - On **macOS/Linux**:
+    ```
+    cat header.avi broken.avi > merged.avi
+    ```
+
+- **Step 3: Rebuild the AVI index**
+  - Run:
+    ```
+    ffmpeg -i merged.avi -c copy fixed.avi
+    ```
+  - This reconstructs timing, fixes seeking, and generates a clean output.
+
+- **Step 4: Test and verify**
+  - Open `fixed.avi` in VLC Media Player: does it read now? The video may start with some black "frames", that are not actually frames. 
+  - With ffmpeg's `ffprobe` to check the number of frames (and **compare with the number of TTL frame pulses. from your binary file**):
+    ```
+    ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of default=nokey=1:noprint_wrappers=1 fixed.avi
+    ```
+Notes:
+- Only use a `good.avi` file that has matching encoding (resolution, codec, etc.)
+- Avoid copying more than the header or you’ll unintentionally add extra frames
+- This process doesn’t recover damaged frames — only restores structure so the video becomes playable/editable
+- This does not guarantee that you'll be able to use the video for downstream processes: DeepLabCut, NWB_converter... **you'll have to try it!**
 
 
    
